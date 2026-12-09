@@ -7,6 +7,10 @@ const port = process.env.PORT ;
 
 const app = express() ;
 
+app.get("/" , (req, res) => {
+    res.json({message : "hello from auth"} )
+})
+
 app.listen(port , () => {
     connectDB() ;
     console.log(`auth service is running at PORT : ${port}`)
