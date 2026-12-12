@@ -1,14 +1,14 @@
+import "dotenv/config";
 import express from "express";
 import proxy from "express-http-proxy";
 import cors from "cors";
 import cookieParser from "cookie-parser";
-import dotenv from "dotenv";
-dotenv.config();
+import getCurrentUser from "./controller/user.controller.js";
+import protect from "./middleware/auth.middleware.js";
 
 const port = process.env.PORT;
 
 const app = express();
-
 app.use(
   cors({
     origin: process.env.FRONTEND_URL,
@@ -18,11 +18,13 @@ app.use(
 
 app.use(cookieParser());
 
-app.use("/auth", proxy(process.env.AUTH_URI));
+app.use("/api/auth", proxy(process.env.AUTH_URI));
 
 app.get("/", (req, res) => {
   res.json({ message: "hello from gateway" });
 });
+
+app.get("/api/me", protect, getCurrentUser);
 
 app.listen(port, () => {
   console.log(`gateway started at  ${port}`);

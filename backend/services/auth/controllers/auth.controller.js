@@ -1,61 +1,66 @@
+import crypto from "node:crypto";
 import { getAuth } from "firebase-admin/auth";
 import { app } from "../config/firebase.js";
 import User from "../models/user.model.js";
 import redis from "../../../shared/redis.js";
-import Redis from "../../../shared/redis.js";
+
+const SESSION_TTL = 7 * 24 * 60 * 60; // seconds
 
 export const login = async (req, res) => {
+  const { token } = req.body ?? {};
+  if (!token) return res.status(400).json({ message: "token is required" });
+
+  let decoded;
   try {
-    const { token } = req.body;
-    const decoded = getAuth(app).verifyIdToken(token);
+    decoded = await getAuth(app).verifyIdToken(token);
+  } catch (e) {
+    return res.status(401).json({ message: "invalid or expired token" });
+  }
 
-    let user = await User.findOne({ // we will look weather the user already exist or not
-      firebaseUid: decoded.uid,
-    });
+  try {
+    const user = await User.findOneAndUpdate(
+      { firebaseUid: decoded.uid },
+      {
+        $set: {
+          name: decoded.name,
+          email: decoded.email,
+          avatar: decoded.picture,
+        },
+      },
+      { new: true, upsert: true, setDefaultsOnInsert: true },
+    );
 
-    if (!user) { // if user doesnt exist we will create one
-      user = await User.create({
-        firebaseUid: (await decoded).uid,
-        name: (await decoded).name,
-        email: (await decoded).email,
-        avatar: (await decoded).picture,
-      });
-    }
+    const sessionId = crypto.randomUUID();
 
-    const sessionId = crypto.randomUUID(); //creating session ID for browser
-
-    await Redis.set( // this will set the session id in redis db for fast retrieval
+    await redis.set(
       `session-${sessionId}`,
-      JSON.stringify({
-        name: user.name,
-        email: user.email,
-        avatar: user.avatar,
-      }),
+      JSON.stringify({ userId :user._id ,name: user.name, email: user.email, avatar: user.avatar }),
       "EX",
-      7 * 24 * 60 * 60,
+      SESSION_TTL,
     );
 
     res.cookie("session", sessionId, {
       httpOnly: true,
-      secure: false,
+      secure: false, // true in production (HTTPS)
       sameSite: "strict",
-      maxAge: 7 * 24 * 60 * 60 * 1000,
+      maxAge: SESSION_TTL * 1000,
     });
 
     return res.status(200).json(user);
   } catch (e) {
-    return res.status(500).json({ message: `login error : ${e}` });
+    console.error("login error:", e);
+    return res.status(500).json({ message: "login failed" });
   }
 };
 
 export const logout = async (req, res) => {
   try {
     const sessionId = req.cookies?.session;
-    await redis.del(`session-${sessionId}`); // deleting session from redis
-
-    res.clearCookie("session"); // clearing cookie from the browser
-    res.status(200).json({ message: "logout successfully" });
+    if (sessionId) await redis.del(`session-${sessionId}`);
+    res.clearCookie("session");
+    return res.status(200).json({ message: "logged out" });
   } catch (e) {
-    return res.status(500).json({ message: `logout error : ${e}` });
+    console.error("logout error:", e);
+    return res.status(500).json({ message: "logout failed" });
   }
 };

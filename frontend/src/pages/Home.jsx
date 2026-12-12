@@ -6,12 +6,12 @@ import { FcGoogle } from "react-icons/fc";
 const Home = () => {
   const handleLogin = async (token) => {
     try {
-      const { data } = await api.post("/auth/login", { token });
+      const { data } = await api.post("/api/auth/login", { token });
       console.log(data);
     } catch (e) {
-      console.log(e);
+      console.log(e.response?.status, e.response?.data);
     }
-  };
+  };  
 
   const googleLogin = async () => {
     const data = await signInWithPopup(auth, googleProvider);
@@ -36,7 +36,10 @@ const Home = () => {
               Please login to continue using the app.{" "}
             </p>
           </div>
-          <button className="w-full flex item-center justify-center gap-3 py-[11px] rounded-xl text-sm font-medium text-black/60  hover:bg-gray-400 bg-white transition-all duration-150 cursor-pointer" onClick={googleLogin}>
+          <button
+            className="w-full flex item-center justify-center gap-3 py-[11px] rounded-xl text-sm font-medium text-black/60  hover:bg-gray-400 bg-white transition-all duration-150 cursor-pointer"
+            onClick={googleLogin}
+          >
             <FcGoogle size={15} className="text-white" />
             Continue with Google
           </button>
