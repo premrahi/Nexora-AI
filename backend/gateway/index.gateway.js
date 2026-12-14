@@ -5,6 +5,7 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import getCurrentUser from "./controller/user.controller.js";
 import protect from "./middleware/auth.middleware.js";
+import { proxyWithHeader } from "./utils/proxyWithHeader.js";
 
 const port = process.env.PORT;
 
@@ -19,6 +20,7 @@ app.use(
 app.use(cookieParser());
 
 app.use("/api/auth", proxy(process.env.AUTH_URI));
+app.use("/api/chat", proxyWithHeader(process.env.CHAT_URI));
 
 app.get("/", (req, res) => {
   res.json({ message: "hello from gateway" });
