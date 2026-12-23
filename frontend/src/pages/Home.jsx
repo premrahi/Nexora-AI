@@ -3,7 +3,7 @@ import { auth, googleProvider } from "../utils/firebase";
 import api from "../utils/axios";
 import { FcGoogle } from "react-icons/fc";
 import { useDispatch, useSelector } from "react-redux";
-import { setUserData } from "../../redux/userSlice";
+import { setUserData } from "../redux/userSlice"
 import Sidebar from "../components/Sidebar";
 import Chat from "../components/Chat";
 import Artifact from "../components/Artifact";

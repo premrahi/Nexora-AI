@@ -18,7 +18,7 @@ export const createConversation = async (req, res) => {
 
 export const getConversation = async (req, res) => {
   try {
-    const userId = req.header["x-user-id"];
+    const userId = req.headers["x-user-id"];
     console.log("user id ,", userId);
 
     const conversation = await Conversation.find({

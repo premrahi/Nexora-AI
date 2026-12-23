@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import Home from "./pages/Home";
 import getCurrentUser from "./features/getCurrentUser.js";
 import { useDispatch } from "react-redux";
-import { setUserData } from "../redux/userSlice.js";
+import { setUserData } from "../src/redux/userSlice.js";
 
 const App = () => {
 
