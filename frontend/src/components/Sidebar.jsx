@@ -99,9 +99,9 @@ const Sidebar = () => {
               className="w-9 h-9 rounded-[10px] object-cover border-2 border-indigo-500/25 "
             />
           ) : (
-            <div className="w-9 h-9 rounded-[10px] object-cover border-2 border-indigo-500/25 ">
+            <div className="w-9 h-9 rounded-[10px] items-center flex object-cover border-2 border-indigo-500/25 justify-center">
               {" "}
-              <User size={15} className="text-slate-400" />
+              <User size={24} className=" text-slate-400" />
             </div>
           )}
         </div>
@@ -201,9 +201,9 @@ const Sidebar = () => {
                     className="w-9 h-9 rounded-[10px] object-cover border-2 border-indigo-500/25 "
                   />
                 ) : (
-                  <div className="w-9 h-9 rounded-[10px] object-cover border-2 border-indigo-500/25 ">
+                  <div className="w-9 h-9 rounded-[10px] items-center flex object-cover border-2 border-indigo-500/25 justify-center">
                     {" "}
-                    <User size={15} className="text-slate-400" />
+                    <User size={24} className=" text-slate-400" />
                   </div>
                 )}
               </div>
