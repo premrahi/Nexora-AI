@@ -68,7 +68,7 @@ const Sidebar = () => {
           <Plus size={17} />
         </button>
         <div className="flex-1 overflow-y-auto px-2.5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {conversations.map((conv, i) => {
+          {conversations.map((conv) => {
             const isActive = selectedConversation?._id === conv?._id;
 
             return (
@@ -159,7 +159,7 @@ const Sidebar = () => {
         )}
 
         <div className="flex-1 overflow-y-auto px-2.5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {conversations.map((conv, i) => {
+          {conversations.map((conv) => {
             const isActive = selectedConversation?._id === conv?._id;
 
             return (
