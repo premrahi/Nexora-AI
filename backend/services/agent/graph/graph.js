@@ -1,12 +1,12 @@
-import chatAgent from "../agents/chat.agent";
-import codingAgent from "../agents/coding.agent";
-import imageGenAgent from "../agents/imageGen.agent";
-import pdfAgent from "../agents/pdf.agent";
-import pptAgent from "../agents/pptagent";
-import searchAgent from "../agents/search.agent";
-import { Router } from "./Router";
-import { agentState } from "./state";
 import { StateGraph } from "@langchain/langgraph";
+import chatAgent from "../agents/chat.agent.js";
+import codingAgent from "../agents/coding.agent.js";
+import imageGenAgent from "../agents/imageGen.agent.js";
+import pdfAgent from "../agents/pdf.agent.js";
+import pptAgent from "../agents/pptagent.js";
+import searchAgent from "../agents/search.agent.js";
+import { Router } from "./Router.js";
+import { agentState } from "./state.js";
 
 const workflow = new StateGraph(agentState);
 
