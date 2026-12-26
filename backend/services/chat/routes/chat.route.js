@@ -12,7 +12,7 @@ const chatRouter = express.Router();
 chatRouter.get("/create-conversation", createConversation);
 chatRouter.get("/get-conversations", getConversation);
 chatRouter.post("/save-message", saveMessage);
-chatRouter.post("/get-messages/:conversationId", getMessage);
+chatRouter.get("/get-messages/:conversationId", getMessage);
 chatRouter.post("/update-conversation", updateConversationTitle);
 
 export default chatRouter;
