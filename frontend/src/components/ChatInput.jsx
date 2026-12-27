@@ -1,8 +1,22 @@
 import { Mic, Paperclip, Send } from "lucide-react";
 import { useState } from "react";
+import sendMessage from "../features/sendMessage";
+import { useSelector } from "react-redux";
+
 
 const ChatInput = () => {
   const [value, setValue] = useState("");
+  const { selectedConversation } = useSelector((state) => state.conversation);
+
+  const handleSendMessage = async () => {
+    const payload = {
+      prompt: value.trim(),
+      conversationId: selectedConversation?._id,
+    };
+
+    const data = await sendMessage(payload);
+    console.log(data);
+  };
 
   return (
     <div className="w-full overflow-hidden px-3 md:px-5 py-4 border-t border-white/[0.06] bg-[#0d0f14]">
@@ -34,6 +48,7 @@ const ChatInput = () => {
                 ? "bg-linear-to-br from-indigo-500 to-violet-700 hover:opacity-90 text-white"
                 : "bg-white/[0.05] text-slate-600 cursor-not-allowed"
             }`}
+            onClick={handleSendMessage}
           >
             <Send size={15} />
           </button>

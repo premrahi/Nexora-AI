@@ -11,7 +11,7 @@ const app = express();
 
 app.use(express.json());
 
-app.get("/", chatRouter);
+app.use("/", chatRouter);
 
 app.get("/", (req, res) => {
   res.json({ message: "hello from agent" });

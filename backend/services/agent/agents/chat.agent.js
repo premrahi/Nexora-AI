@@ -9,8 +9,8 @@ const chatAgent = async(state) => {
             "content" : prompt
         },
         {
-            "role" : "Human",
-            "Content" : state.prompt
+            "role" : "user",
+            "content" : state.prompt
         }
     ])
 

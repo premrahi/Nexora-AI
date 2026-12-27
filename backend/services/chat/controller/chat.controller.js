@@ -61,7 +61,7 @@ export const getMessage = async (req, res) => {
 
     const messages = await Message.find({
       conversationId  :req.params.conversationId,
-    }).sort({ updatedAt: -1 });
+    });
 
     return res.status(200).json(messages);
   } catch (e) {

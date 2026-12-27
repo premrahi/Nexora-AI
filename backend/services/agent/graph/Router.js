@@ -1,7 +1,7 @@
 import { getModel } from "../config/llmModels.js";
 
 export const Router = async (state) => {
-  const llm = getModel("router");
+  const llm = await getModel("router");
 
   const prompt = `you are an agent router.
     

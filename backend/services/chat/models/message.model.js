@@ -12,7 +12,7 @@ const messageSchema = new mongoose.Schema(
     },
     content: String,
   },
-  { timeStamps: true },
+  { timestamps: true },
 );
 
 const Message = mongoose.model("Message", messageSchema);

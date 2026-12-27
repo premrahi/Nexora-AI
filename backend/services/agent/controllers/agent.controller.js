@@ -1,4 +1,5 @@
 import { graph } from "../graph/graph.js";
+import axios from "axios";
 
 export const agent = async (req, res) => {
   try {
@@ -16,8 +17,16 @@ export const agent = async (req, res) => {
     });
 
     const response = result.aiResponse;
-    return response.status(200).json(response);
+    await axios.post(`${process.env.CHAT_SERVICE}/save-message`, {
+      conversationId,
+      role: "assistant",
+      content: response.content,
+    });
+    return res.status(200).json({
+      response: response?.content ?? response,
+    });
   } catch (e) {
-    return res.status(500).json(`agent Error : ${e}`);
+    console.error("Agent error:", e);
+    return res.status(500).json({ message: e.message });
   }
 };
