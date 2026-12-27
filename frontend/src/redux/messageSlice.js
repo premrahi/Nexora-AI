@@ -9,8 +9,12 @@ const messageSlice = createSlice({
     setMessage: (state, action) => {
       state.message = action.payload;
     },
+
+     addMessage: (state, action) => {
+      state.message.push(action.payload);
+    }
   },
 });
 
-export const { setMessage } = messageSlice.actions;
+export const { setMessage, addMessage } = messageSlice.actions;
 export default messageSlice.reducer;

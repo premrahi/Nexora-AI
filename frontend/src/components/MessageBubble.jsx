@@ -1,3 +1,5 @@
+import Markdown from "react-markdown";
+
 function MessageBubble({ role, content }) {
   const isUser = role === "user";
 
@@ -12,7 +14,7 @@ function MessageBubble({ role, content }) {
         }
         `}
       >
-        {content}
+        <Markdown>{content}</Markdown>
       </div>
     </div>
   );
