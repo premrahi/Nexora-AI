@@ -29,6 +29,6 @@ export const addMsgMemory = async (conversationId, role, content) => {
     messages.shift() ;
   }
 
-  await redis.set(keyJSON.stringify(messages));
+ await redis.set(key, JSON.stringify(messages), "EX", 24 * 60 * 60);
 
 };

@@ -6,8 +6,6 @@ export const agent = async (req, res) => {
   try {
     const { prompt, conversationId } = req.body;
 
-    await addMsgMemory(conversationId, "user", prompt);
-
     await axios.post(`${process.env.CHAT_SERVICE}/save-message`, {
       conversationId,
       role: "user",
@@ -20,6 +18,7 @@ export const agent = async (req, res) => {
     });
 
     const response = result.aiResponse;
+    await addMsgMemory(conversationId, "user", prompt);
     await addMsgMemory(conversationId, "assistant", response?.content);
 
     await axios.post(`${process.env.CHAT_SERVICE}/save-message`, {
