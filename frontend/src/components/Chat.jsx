@@ -12,6 +12,8 @@ const Chat = () => {
   useEffect(() => {
     const getMsg = async () => {
       if (selectedConversation) {
+
+        if(selectedConversation?.title == "New Chat") return ;
         const data = await getMessage(selectedConversation?._id);
         dispatch(setMessage(data)) ;
       }
